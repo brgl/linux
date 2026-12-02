@@ -425,6 +425,7 @@ static const struct qcom_pdm_domain_data *nord_domains[] = {
 	&adsp_root_pd,
 	&adsp1_root_pd,
 	&cdsp_root_pd,
+	NULL,
 };
 
 static const struct qcom_pdm_domain_data *qcm2290_domains[] = {
