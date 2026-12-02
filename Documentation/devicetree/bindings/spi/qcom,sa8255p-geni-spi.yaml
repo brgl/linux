@@ -14,7 +14,9 @@ properties:
     oneOf:
       - const: qcom,sa8255p-geni-spi
       - items:
-          - const: qcom,sa8797p-geni-spi
+          - enum:
+              - qcom,sa8797p-geni-spi
+              - qcom,secaau-geni-spi
           - const: qcom,sa8255p-geni-spi
 
   reg:
