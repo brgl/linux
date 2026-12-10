@@ -73,7 +73,9 @@ allOf:
         properties:
           compatible:
             contains:
-              const: qcom,nord-snps-eusb2-phy
+              enum:
+                - qcom,nord-snps-eusb2-phy
+                - qcom,seca-snps-eusb2-phy
     then:
       required:
         - resets
