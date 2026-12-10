@@ -7057,7 +7057,8 @@ void kfree_nolock(const void *object)
 EXPORT_SYMBOL_GPL(kfree_nolock);
 
 static __always_inline __realloc_size(2) void *
-__do_krealloc(const void *p, size_t new_size, unsigned long align, gfp_t flags, int nid, kmalloc_token_t token)
+__do_krealloc(const void *p, size_t new_size, unsigned long align, gfp_t flags,
+	      int nid, kmalloc_token_t token, unsigned long caller)
 {
 	void *ret;
 	size_t ks = 0;
@@ -7129,7 +7130,7 @@ __do_krealloc(const void *p, size_t new_size, unsigned long align, gfp_t flags, 
 	return (void *)p;
 
 alloc_new:
-	ret = __kmalloc_node_track_caller_noprof(PASS_KMALLOC_PARAMS(new_size, NULL, token), flags, nid, _RET_IP_);
+	ret = __kmalloc_node_track_caller_noprof(PASS_KMALLOC_PARAMS(new_size, NULL, token), flags, nid, caller);
 	if (ret && p) {
 		/* Disable KASAN checks as the object's redzone is accessed. */
 		kasan_disable_current();
@@ -7150,13 +7151,45 @@ void *krealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(new_size, toke
 		return ZERO_SIZE_PTR;
 	}
 
-	ret = __do_krealloc(p, new_size, align, flags, nid, PASS_TOKEN_PARAM(token));
+	ret = __do_krealloc(p, new_size, align, flags, nid, PASS_TOKEN_PARAM(token), _RET_IP_);
 	if (ret && kasan_reset_tag(p) != kasan_reset_tag(ret))
 		kfree(p);
 
 	return ret;
 }
 EXPORT_SYMBOL(krealloc_node_align_noprof);
+
+/*
+ * __krealloc_node_track_caller_noprof - reallocate memory without freeing the
+ *                                       old object
+ * @p: object to reallocate memory for.
+ * @new_size: how many bytes of memory are required, must not be 0.
+ * @flags: the type of memory to allocate.
+ * @nid: NUMA node or NUMA_NO_NODE.
+ * @caller: address of the caller, for allocation tracking.
+ *
+ * Behaves like krealloc() except that, if the object needs to be moved, the
+ * old object is never freed. This is only useful for users that embed data
+ * pointing back to the object itself (e.g. list links) inside the allocation
+ * and need to fix it up before releasing the old object. Everyone else must
+ * use krealloc().
+ *
+ * Return: @p if the object was resized in place; a new object containing a copy
+ * of the contents of @p if it had to be moved, in which case @p is still valid
+ * and must be freed by the caller with kfree(); or %NULL on failure, in which
+ * case @p is left untouched.
+ */
+void *__krealloc_node_track_caller_noprof(const void *p,
+					  DECL_TOKEN_PARAMS(new_size, token),
+					  gfp_t flags, int nid,
+					  unsigned long caller)
+{
+	if (WARN_ON_ONCE(!new_size))
+		return NULL;
+
+	return __do_krealloc(p, new_size, 1, flags, nid,
+			     PASS_TOKEN_PARAM(token), caller);
+}
 
 static gfp_t kmalloc_gfp_adjust(gfp_t flags, size_t size)
 {
