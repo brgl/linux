@@ -121,7 +121,17 @@
 	};
 };
 
+&i2c9 {
+	status = "okay";
+};
+
 &i2c18 {
+	status = "okay";
+};
+
+&qupv3_1 {
+	firmware-name = "qcom/seca/qupv3fw.elf";
+
 	status = "okay";
 };
 
