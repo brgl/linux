@@ -685,6 +685,8 @@
 		clocks = <&tcsrcc TCSR_USB2_2_CLKREF_EN>;
 		clock-names = "ref";
 
+		resets = <&negcc NE_GCC_QUSB2PHY_PRIM_BCR>;
+
 		#phy-cells = <0>;
 
 		status = "disabled";
@@ -749,8 +751,6 @@
 
 		clocks = <&tcsrcc TCSR_USB2_0_CLKREF_EN>;
 		clock-names = "ref";
-
-		resets = <&negcc NE_GCC_QUSB2PHY_PRIM_BCR>;
 
 		#phy-cells = <0>;
 
