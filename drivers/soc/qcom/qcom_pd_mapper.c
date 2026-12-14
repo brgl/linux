@@ -328,6 +328,18 @@ static const struct qcom_pdm_domain_data cdsp1_root_pd = {
 	.services = { NULL },
 };
 
+static const struct qcom_pdm_domain_data cdsp2_root_pd = {
+	.domain = "msm/cdsp2/root_pd",
+	.instance_id = 126,
+	.services = { NULL },
+};
+
+static const struct qcom_pdm_domain_data cdsp3_root_pd = {
+	.domain = "msm/cdsp3/root_pd",
+	.instance_id = 127,
+	.services = { NULL },
+};
+
 static const struct qcom_pdm_domain_data gpdsp_root_pd = {
 	.domain = "msm/gpdsp/root_pd",
 	.instance_id = 192,
@@ -432,6 +444,9 @@ static const struct qcom_pdm_domain_data *nord_domains[] = {
 	&adsp1_root_pd,
 	&adsp2_root_pd,
 	&cdsp_root_pd,
+	&cdsp1_root_pd,
+	&cdsp2_root_pd,
+	&cdsp3_root_pd,
 	NULL,
 };
 
