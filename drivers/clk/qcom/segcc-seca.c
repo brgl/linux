@@ -979,6 +979,7 @@ static const struct qcom_cc_desc se_gcc_seca_desc = {
 	.num_resets = ARRAY_SIZE(se_gcc_seca_resets),
 	.gdscs = se_gcc_seca_gdscs,
 	.num_gdscs = ARRAY_SIZE(se_gcc_seca_gdscs),
+	.use_rpm = true,
 };
 
 static const struct of_device_id se_gcc_seca_match_table[] = {
