@@ -3,8 +3,8 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
+#include <dt-bindings/clock/qcom,nord-gcc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
-#include <dt-bindings/clock/qcom,seca-gcc.h>
 #include <dt-bindings/clock/qcom,seca-negcc.h>
 #include <dt-bindings/clock/qcom,seca-nwgcc.h>
 #include <dt-bindings/clock/qcom,seca-segcc.h>
@@ -1161,6 +1161,7 @@
 			 <&pcie_phy 1>,
 			 <&pcie_phy 2>,
 			 <&pcie_phy 3>;
+		power-domains = <&rpmhpd RPMHPD_CX>;
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 		#power-domain-cells = <1>;
