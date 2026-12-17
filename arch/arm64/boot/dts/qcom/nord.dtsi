@@ -2426,6 +2426,50 @@
 			dma-coherent;
 		};
 
+		cryptobam1: dma-controller@9904000 {
+			compatible = "qcom,bam-v1.7.4", "qcom,bam-v1.7.0";
+			reg = <0x0 0x09904000 0x0 0x28000>;
+			interrupts = <GIC_SPI 836 IRQ_TYPE_LEVEL_HIGH>;
+			#dma-cells = <1>;
+			iommus = <&apps_smmu_0 0x1649 0>;
+			qcom,ee = <0>;
+			qcom,num-ees = <4>;
+			num-channels = <20>;
+			qcom,controlled-remotely;
+		};
+
+		crypto1: crypto@993a000 {
+			compatible = "qcom,nord-qce", "qcom,sm8150-qce", "qcom,qce";
+			reg = <0x0 0x0993a000 0x0 0x6000>;
+			dmas = <&cryptobam1 4>, <&cryptobam1 5>;
+			dma-names = "rx", "tx";
+			iommus = <&apps_smmu_0 0x1649 0>;
+
+			status = "disabled";
+		};
+
+		cryptobam2: dma-controller@9944000 {
+			compatible = "qcom,bam-v1.7.4", "qcom,bam-v1.7.0";
+			reg = <0x0 0x09944000 0x0 0x28000>;
+			interrupts = <GIC_SPI 848 IRQ_TYPE_LEVEL_HIGH>;
+			#dma-cells = <1>;
+			iommus = <&apps_smmu_0 0x1669 0>;
+			qcom,ee = <0>;
+			qcom,num-ees = <4>;
+			num-channels = <20>;
+			qcom,controlled-remotely;
+		};
+
+		crypto2: crypto@997a000 {
+			compatible = "qcom,nord-qce", "qcom,sm8150-qce", "qcom,qce";
+			reg = <0x0 0x0997a000 0x0 0x6000>;
+			dmas = <&cryptobam2 4>, <&cryptobam2 5>;
+			dma-names = "rx", "tx";
+			iommus = <&apps_smmu_0 0x1669 0>;
+
+			status = "disabled";
+		};
+
 		pcie_smmu: iommu@9980000 {
 			compatible = "arm,smmu-v3";
 			reg = <0x0 0x09980000 0x0 0x20000>;
