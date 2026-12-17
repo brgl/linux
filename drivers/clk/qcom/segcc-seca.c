@@ -394,6 +394,7 @@ static struct clk_rcg2 se_gcc_tscss_clk_src = {
 	.hid_width = 5,
 	.parent_map = se_gcc_parent_map_3,
 	.freq_tbl = ftbl_se_gcc_emac0_ptp_clk_src,
+	.hw_clk_ctrl = true,
 	.clkr.hw.init = &(const struct clk_init_data) {
 		.name = "se_gcc_tscss_clk_src",
 		.parent_data = se_gcc_parent_data_3,
