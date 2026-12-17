@@ -136,7 +136,9 @@ allOf:
       properties:
         compatible:
           contains:
-            const: qcom,sm8350-eud
+            enum:
+              - qcom,seca-eud
+              - qcom,sm8350-eud
     then:
       required:
         - eud-path@0
